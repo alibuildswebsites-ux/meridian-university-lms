@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, X } from "lucide-react";
+import { ArrowUpRight, BookOpen, Menu, X } from "lucide-react";
 import { UNIVERSITY } from "@/lib/university-data";
 
 const NAV_ITEMS = [
@@ -26,7 +26,7 @@ export function Header() {
       <div className="mx-auto max-w-7xl px-5 sm:px-6 lg:px-8">
         <div className="flex h-[68px] items-center justify-between gap-4">
           <Link href="/" className="flex shrink-0 items-center gap-3" aria-label={`${UNIVERSITY.name} home`}>
-            <span className="grid h-9 w-9 place-items-center rounded-[10px] border border-white/20 bg-white/[.08] font-display text-sm font-extrabold text-white">M</span>
+            <span className="grid h-9 w-9 place-items-center rounded-[10px] border border-white/20 bg-white/[.08]"><BookOpen className="h-4 w-4 text-purple-light"/></span>
             <span><span className="block font-display text-[15px] font-bold leading-tight tracking-[-.02em]">{UNIVERSITY.name}</span><span className="mt-0.5 block font-mono text-[9px] uppercase tracking-[.2em] text-white/40">Learn · Discover · Advance</span></span>
           </Link>
           <nav className="hidden items-center gap-0.5 xl:flex" aria-label="Primary navigation">

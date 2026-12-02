@@ -44,7 +44,7 @@ export function Hero() {
                 <div className="absolute inset-[26%] rounded-full border border-white/10" />
                 <div className="absolute left-1/2 top-0 h-full w-px -translate-x-1/2 bg-gradient-to-b from-transparent via-white/15 to-transparent" />
                 <div className="absolute left-0 top-1/2 h-px w-full -translate-y-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent" />
-                <div className="relative grid h-[38%] w-[38%] place-items-center rounded-[28px] border border-purple-light/50 bg-purple/25 shadow-[0_0_65px_rgba(143,123,229,.25)]"><span className="font-display text-5xl font-extrabold tracking-[-.08em]">M</span><span className="absolute -bottom-7 font-mono text-[8px] uppercase tracking-[.2em] text-purple-light">Curiosity</span></div>
+                <div className="relative grid h-[38%] w-[38%] place-items-center rounded-[28px] border border-purple-light/50 bg-purple/25 shadow-[0_0_65px_rgba(143,123,229,.25)]"><Orbit className="h-12 w-12 text-purple-light" strokeWidth={1.5} /><span className="absolute -bottom-7 font-mono text-[8px] uppercase tracking-[.2em] text-purple-light">Curiosity</span></div>
                 <span className="absolute left-[9%] top-[25%] h-2.5 w-2.5 rounded-full bg-purple-light shadow-[0_0_18px_4px_rgba(143,123,229,.35)]" />
                 <span className="absolute bottom-[17%] right-[12%] h-2 w-2 rounded-full bg-white/70" />
                 <span className="absolute right-[7%] top-[28%] h-1.5 w-1.5 rounded-full bg-purple-light/70" />
