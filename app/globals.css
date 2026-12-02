@@ -1,0 +1,65 @@
+@import "tailwindcss";
+
+@theme {
+  --color-background: #f7f7f9;
+  --color-surface: #ffffff;
+  --color-surface-2: #f0eff4;
+  --color-foreground: #17151d;
+  --color-muted: #686573;
+  --color-border: #dedce5;
+  --color-border-strong: #c9c6d1;
+  --color-purple: #5a44c4;
+  --color-purple-light: #8f7be5;
+  --color-purple-soft: rgba(90, 68, 196, 0.1);
+  --color-hero: #0b0a0f;
+  --color-hero-text: #f4f1f8;
+  --color-hero-muted: rgba(244, 241, 248, 0.62);
+  --color-hero-border: rgba(255, 255, 255, 0.11);
+  --font-display: var(--font-jakarta), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-roboto-mono), ui-monospace, monospace;
+}
+
+:root { color-scheme: light; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.5rem; }
+body { margin: 0; background: var(--color-background); color: var(--color-foreground); font-family: var(--font-body); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: hidden; }
+* { box-sizing: border-box; }
+::selection { background: rgba(90, 68, 196, 0.18); color: var(--color-foreground); }
+:focus-visible { outline: 2px solid var(--color-purple); outline-offset: 3px; }
+button, input, select, textarea { font: inherit; }
+
+.grid-pattern { background-image: radial-gradient(circle, rgba(90, 68, 196, 0.13) 1px, transparent 1.5px); background-size: 22px 22px; }
+.grid-pattern-dark { background-image: radial-gradient(circle, rgba(143, 123, 229, 0.13) 1px, transparent 1.5px); background-size: 22px 22px; }
+.marquee-track { animation: marquee-left 28s linear infinite; }
+.marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marquee-left { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes pulse-soft { 0%,100% { opacity: .45; transform: scale(.96); } 50% { opacity: .9; transform: scale(1); } }
+.pulse-soft { animation: pulse-soft 4s ease-in-out infinite; }
+@keyframes announcement-in { from { opacity: 0; transform: translateY(6px); filter: blur(4px); } to { opacity: 1; transform: translateY(0); filter: blur(0); } }
+.animate-announcement-in { animation: announcement-in .45s ease both; }
+@keyframes mobile-in { from { opacity: 0; transform: translateY(-8px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes mobile-out { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-8px); } }
+.animate-mobile-in { animation: mobile-in .25s cubic-bezier(.22,1,.36,1) both; }
+.animate-mobile-out { animation: mobile-out .25s cubic-bezier(.22,1,.36,1) both; }
+
+/* LMS workspace: denser information, same university visual language. */
+.portal-shell { min-height: calc(100vh - 68px); }
+.portal-scrollbar { scrollbar-width: thin; scrollbar-color: rgba(143,123,229,.32) transparent; }
+.portal-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 1rem; }
+.portal-card { border: 1px solid var(--color-border); border-radius: 16px; background: var(--color-surface); }
+.portal-kicker { font-family: var(--font-mono); font-size: 9px; letter-spacing: .16em; text-transform: uppercase; color: var(--color-muted); }
+.portal-input { width: 100%; border: 1px solid var(--color-border-strong); border-radius: 10px; background: #fff; padding: .72rem .85rem; color: var(--color-foreground); outline: none; transition: border-color .18s, box-shadow .18s; }
+.portal-input:focus { border-color: var(--color-purple); box-shadow: 0 0 0 3px rgba(90,68,196,.12); }
+.portal-table-wrap { width: 100%; overflow-x: auto; }
+.portal-table { width: 100%; border-collapse: collapse; text-align: left; }
+.portal-table th { padding: .8rem 1rem; background: #f7f6f9; color: #777382; font-family: var(--font-mono); font-size: 9px; font-weight: 500; letter-spacing: .12em; text-transform: uppercase; white-space: nowrap; }
+.portal-table td { padding: .9rem 1rem; border-top: 1px solid var(--color-border); font-size: 12px; color: #514e5b; vertical-align: middle; }
+.portal-table tr:hover td { background: #fbfaff; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  .marquee-track { animation: none; }
+  [data-hero-item], [data-hero-stat], [data-orbit], [data-timeline-line], [data-reveal] { opacity: 1 !important; transform: none !important; filter: none !important; }
+  .animate-announcement-in, .animate-mobile-in, .animate-mobile-out { animation: none !important; }
+}

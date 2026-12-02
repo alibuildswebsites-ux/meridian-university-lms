@@ -1,0 +1,16 @@
+"use client";
+
+import { useState } from "react";
+import { Mail, MailOpen, MessageSquareText } from "lucide-react";
+import { DEMO_MESSAGES } from "@/lib/demo-data/lms";
+
+export function MessageInbox() {
+  const [messages, setMessages] = useState(DEMO_MESSAGES);
+  const [selected, setSelected] = useState<string | null>(DEMO_MESSAGES[0].id);
+  const active = messages.find((message) => message.id === selected);
+  const openMessage = (id: string) => { setSelected(id); setMessages((current) => current.map((message) => message.id === id ? { ...message, unread: false } : message)); };
+  return <div className="portal-card grid min-h-[500px] overflow-hidden lg:grid-cols-[.9fr_1.1fr]">
+    <section className="border-b border-border lg:border-b-0 lg:border-r"><div className="flex items-center justify-between border-b border-border px-4 py-4"><h2 className="font-display text-sm font-semibold">Inbox</h2><span className="rounded-full bg-purple-soft px-2 py-1 font-mono text-[8px] text-purple">{messages.filter((message) => message.unread).length} unread</span></div><div className="divide-y divide-border">{messages.map((message) => <button type="button" key={message.id} onClick={() => openMessage(message.id)} className={`block w-full px-4 py-4 text-left transition hover:bg-surface-2 ${selected === message.id ? "bg-purple-soft/50" : "bg-white"}`}><div className="flex items-center gap-2"><span className={`h-1.5 w-1.5 rounded-full ${message.unread ? "bg-purple" : "bg-transparent"}`} /><span className="flex-1 truncate text-[10px] font-semibold">{message.sender}</span><span className="font-mono text-[8px] text-muted">{message.time}</span></div><p className="mt-2 pl-3.5 text-[11px] font-semibold">{message.subject}</p><p className="mt-1 line-clamp-2 pl-3.5 text-[9px] leading-5 text-muted">{message.preview}</p></button>)}</div></section>
+    <section className="p-5 sm:p-7">{active ? <><div className="flex items-center justify-between"><span className="inline-flex items-center gap-2 font-mono text-[9px] uppercase tracking-[.14em] text-purple"><MessageSquareText className="h-3.5 w-3.5" />Message detail</span>{active.unread ? <Mail className="h-4 w-4 text-purple" /> : <MailOpen className="h-4 w-4 text-muted" />}</div><h2 className="mt-8 font-display text-xl font-semibold">{active.subject}</h2><div className="mt-4 flex items-center justify-between border-b border-border pb-4"><div><p className="text-xs font-semibold">{active.sender}</p><p className="mt-1 text-[9px] text-muted">{active.role}</p></div><span className="text-[9px] text-muted">{active.time}</span></div><p className="mt-6 max-w-xl text-sm leading-7 text-muted">{active.preview}</p><div className="mt-6 rounded-xl border border-border bg-background p-4 text-[10px] leading-5 text-muted">This is a sample inbox preview. Replies, attachments, delivery status, and real-time message synchronization are not connected.</div></> : <div className="grid h-full place-items-center text-center"><div><MessageSquareText className="mx-auto h-8 w-8 text-purple/50" /><p className="mt-3 text-sm font-semibold">Select a message</p><p className="mt-1 text-xs text-muted">Choose a conversation from your inbox.</p></div></div>}</section>
+  </div>;
+}
