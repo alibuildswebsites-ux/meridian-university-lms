@@ -5,7 +5,7 @@ export const UNIVERSITY = {
   location: "Campus location to be confirmed",
   email: "admissions@meridian.example",
   phone: "+00 000 000 0000",
-  siteUrl: "https://meridian.example",
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://meridian-university-lms.vercel.app",
   description: "A connected university experience built around curious minds, meaningful research, and the work that moves society forward.",
 } as const;
 
